@@ -1,0 +1,1476 @@
+{
+    "schemes": [
+
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "",
+        "title": "",
+        "contact": {
+
+        },
+        "version": ""
+    },
+    "host": "",
+    "basePath": "",
+    "paths": {
+        "/ab_test/admin/abtest/add": {
+            "post": {
+                "description": "添加abtest",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "添加abtest",
+                "parameters": [
+                    {
+                        "description": "添加abtest请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.AbTestAddReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/detail/{test_id}": {
+            "get": {
+                "description": "获取abTest详情",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "获取abTest详情",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/service.AbTestDTO"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/export_data": {
+            "post": {
+                "description": "abtest 导出文本",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 导出文本",
+                "parameters": [
+                    {
+                        "description": "abtest导出请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.ABTestExportReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/export_file": {
+            "post": {
+                "description": "abtest 导出文件",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 导出文件",
+                "parameters": [
+                    {
+                        "description": "abtest导出请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.ABTestExportReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "导出文件",
+                        "schema": {
+                            "type": "file"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/group/update": {
+            "post": {
+                "description": "添加随机数分组",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "添加随机数分组",
+                "parameters": [
+                    {
+                        "description": "添加随机数分组请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.AbTestNodeAddReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/import_data": {
+            "post": {
+                "description": "abtest 导入文本",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 导入文本",
+                "parameters": [
+                    {
+                        "description": "abtest导入请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.ABTestImportReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/import_file": {
+            "post": {
+                "description": "abtest 导入文件",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 导入文件",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "abtest导入请求",
+                        "name": "req",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/list": {
+            "get": {
+                "description": "获取abtest列表",
+                "consumes": [
+                    "application/x-www-form-urlencoded"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "获取abtest列表",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "页码",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "page_size",
+                        "name": "page_size",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "进行中1; 已下线2",
+                        "name": "state",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "test name",
+                        "name": "name",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "业务线",
+                        "name": "department",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/service.ABTestListResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/offline/{test_id}": {
+            "put": {
+                "description": "abtest 下线",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 下线",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/online/{test_id}": {
+            "put": {
+                "description": "abtest 上线",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "abtest 上线",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/abtest/update": {
+            "post": {
+                "description": "更新abtest",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ABTest管理"
+                ],
+                "summary": "更新abtest",
+                "parameters": [
+                    {
+                        "description": "添加abtest请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.AbTestUpdateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/blacklist": {
+            "get": {
+                "description": "获取黑名单",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "获取黑名单",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/service.Blacklist"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/blacklist/save": {
+            "post": {
+                "description": "保存黑名单",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "保存黑名单",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "body",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.Blacklist"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/sensitive_city": {
+            "get": {
+                "description": "获取敏感城市",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "获取敏感城市",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/service.SensitiveCity"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/sensitive_city/save": {
+            "post": {
+                "description": "保存敏感城市",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "保存敏感城市",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "body",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.SensitiveCity"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/sensitive_ip": {
+            "get": {
+                "description": "获取敏感IP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "获取敏感IP",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/service.SensitiveIp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/condition_manage/sensitive_ip/save": {
+            "post": {
+                "description": "保存敏感IP",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "条件管理"
+                ],
+                "summary": "保存敏感IP",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "body",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/service.SensitiveIp"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/operation_record/list": {
+            "get": {
+                "description": "获取操作记录列表",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "操作记录"
+                ],
+                "summary": "获取操作记录列表",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "模块类型 0:全部 1:页面管理 2:abtest管理",
+                        "name": "module_type",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "名称",
+                        "name": "name",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "业务线",
+                        "name": "department",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "页码",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "每页数量",
+                        "name": "page_size",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controllers.OperationRecordListResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/user/login": {
+            "post": {
+                "description": "登录",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "用户"
+                ],
+                "summary": "登录",
+                "parameters": [
+                    {
+                        "description": "登录请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controllers.LoginReponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/user/login_status": {
+            "get": {
+                "description": "登录状态",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "用户"
+                ],
+                "summary": "登录状态",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "X-Owl-Token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controllers.LoginStatusResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/webpage/add": {
+            "post": {
+                "description": "添加页面",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "页面管理"
+                ],
+                "summary": "添加页面",
+                "parameters": [
+                    {
+                        "description": "添加页面请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.AddWebpageReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/webpage/delete/{id}": {
+            "delete": {
+                "description": "删除页面",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "页面管理"
+                ],
+                "summary": "删除页面",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "页面ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/webpage/detail/{id}": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "页面管理"
+                ],
+                "summary": "获取页面",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "页面ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controllers.WebpageDTO"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/webpage/list": {
+            "get": {
+                "description": "获取页面列表",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "页面管理"
+                ],
+                "summary": "获取页面列表",
+                "parameters": [
+                    {
+                        "description": "获取页面列表请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.GetWebpageListReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errhandle.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/controllers.GetWebpageListResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/ab_test/admin/webpage/update": {
+            "post": {
+                "description": "更新页面",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "页面管理"
+                ],
+                "summary": "更新页面",
+                "parameters": [
+                    {
+                        "description": "更新页面请求",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.UpdateWebpageReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/errhandle.Response"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "controllers.AddWebpageReq": {
+            "type": "object",
+            "required": [
+                "department",
+                "name",
+                "url"
+            ],
+            "properties": {
+                "department": {
+                    "description": "部门",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "页面名称",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "页面地址",
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.GetWebpageListReq": {
+            "type": "object",
+            "properties": {
+                "department": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "page_size": {
+                    "type": "integer"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.GetWebpageListResp": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/controllers.WebpageDTO"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controllers.LoginReponse": {
+            "type": "object",
+            "properties": {
+                "expired_at": {
+                    "type": "integer"
+                },
+                "token": {
+                    "type": "string"
+                },
+                "uid": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controllers.LoginRequest": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.LoginStatusResponse": {
+            "type": "object",
+            "properties": {
+                "is_login": {
+                    "type": "boolean"
+                },
+                "uid": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controllers.OperationRecord": {
+            "type": "object",
+            "properties": {
+                "department": {
+                    "description": "业务线",
+                    "type": "string"
+                },
+                "entity_attr": {
+                    "description": "页面名称/abtest名称",
+                    "type": "string"
+                },
+                "module_type": {
+                    "description": "模块类型 1:页面管理 2:abtest管理",
+                    "type": "integer"
+                },
+                "new_record": {
+                    "description": "新记录",
+                    "type": "string"
+                },
+                "old_record": {
+                    "description": "旧记录",
+                    "type": "string"
+                },
+                "operate_time": {
+                    "description": "操作时间",
+                    "type": "string"
+                },
+                "operate_type": {
+                    "description": "操作类型 1:创建 2:修改 3:删除",
+                    "type": "integer"
+                },
+                "operator_name": {
+                    "description": "操作人id",
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.OperationRecordListResp": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/controllers.OperationRecord"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controllers.UpdateWebpageReq": {
+            "type": "object",
+            "required": [
+                "department",
+                "id",
+                "name",
+                "url"
+            ],
+            "properties": {
+                "department": {
+                    "description": "部门",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "页面ID",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "页面名称",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "页面地址",
+                    "type": "string"
+                }
+            }
+        },
+        "controllers.WebpageDTO": {
+            "type": "object",
+            "properties": {
+                "create_time": {
+                    "description": "创建时间",
+                    "type": "string"
+                },
+                "department": {
+                    "description": "部门",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "页面ID",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "页面名称",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "页面地址",
+                    "type": "string"
+                },
+                "use_amount": {
+                    "description": "使用次数",
+                    "type": "integer"
+                },
+                "uuid": {
+                    "description": "页面UUID",
+                    "type": "string"
+                }
+            }
+        },
+        "errhandle.Response": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "data": {
+
+                },
+                "error": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Node": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.NodeData"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.NodeData": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "content_bool": {
+                    "type": "boolean"
+                },
+                "max": {
+                    "type": "number"
+                },
+                "min": {
+                    "type": "number"
+                },
+                "type": {
+                    "description": "random:随机 history_donate_amount:历史捐款金额 share_level:人脉度 sensitive_city:敏感城市 qualify_ip:限定ip black_list:黑名单 sensitive_city_bool：敏感城市(bool) sensitive_ip_bool：敏感ip(bool) blacklist_bool：黑名单(bool)",
+                    "type": "string"
+                }
+            }
+        },
+        "service.ABTestExportReq": {
+            "type": "object",
+            "properties": {
+                "ab_test_uuid_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "service.ABTestImportReq": {
+            "type": "object",
+            "properties": {
+                "ab_test_data": {
+                    "type": "string"
+                }
+            }
+        },
+        "service.ABTestListResp": {
+            "type": "object",
+            "properties": {
+                "list": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/service.AbTestDTO"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "service.AbTestAddReq": {
+            "type": "object",
+            "required": [
+                "name",
+                "offline_remaind_days",
+                "webpage_uuid"
+            ],
+            "properties": {
+                "description": {
+                    "description": "描述",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "测试名称",
+                    "type": "string"
+                },
+                "offline_remaind_days": {
+                    "description": "下线提醒天数",
+                    "type": "integer"
+                },
+                "webpage_uuid": {
+                    "description": "页面ID",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "service.AbTestDTO": {
+            "type": "object",
+            "properties": {
+                "department": {
+                    "description": "业务线",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "描述",
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "测试名称",
+                    "type": "string"
+                },
+                "offline_remaind_days": {
+                    "description": "下线提醒天数",
+                    "type": "integer"
+                },
+                "offline_time": {
+                    "description": "下线时间",
+                    "type": "string"
+                },
+                "online_random_group": {
+                    "description": "上线随机组",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Node"
+                    }
+                },
+                "online_time": {
+                    "description": "上线时间",
+                    "type": "string"
+                },
+                "pre_online_time": {
+                    "description": "预上线时间",
+                    "type": "string"
+                },
+                "preliminary_random_group": {
+                    "description": "预上线随机组",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Node"
+                    }
+                },
+                "state": {
+                    "description": "0:未开始 1:进行中 2:已结束",
+                    "type": "integer"
+                },
+                "uuid": {
+                    "type": "string"
+                },
+                "webpage": {
+                    "description": "页面信息",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/service.WebpageDTO"
+                    }
+                }
+            }
+        },
+        "service.AbTestNodeAddReq": {
+            "type": "object",
+            "required": [
+                "ab_test_id",
+                "nodes"
+            ],
+            "properties": {
+                "ab_test_id": {
+                    "description": "测试ID",
+                    "type": "integer"
+                },
+                "nodes": {
+                    "description": "节点",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Node"
+                    }
+                }
+            }
+        },
+        "service.AbTestUpdateReq": {
+            "type": "object",
+            "required": [
+                "test_uuid"
+            ],
+            "properties": {
+                "description": {
+                    "description": "描述",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "测试名称",
+                    "type": "string"
+                },
+                "offline_remaind_days": {
+                    "description": "下线提醒天数",
+                    "type": "integer"
+                },
+                "test_uuid": {
+                    "description": "测试UUID",
+                    "type": "string"
+                },
+                "webpage_uuid": {
+                    "description": "页面UUID",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "service.Blacklist": {
+            "type": "object",
+            "properties": {
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "service.SensitiveCity": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string"
+                }
+            }
+        },
+        "service.SensitiveIp": {
+            "type": "object",
+            "properties": {
+                "ip": {
+                    "type": "string"
+                }
+            }
+        },
+        "service.WebpageDTO": {
+            "type": "object",
+            "properties": {
+                "department": {
+                    "description": "部门",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "页面ID",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "页面名称",
+                    "type": "string"
+                },
+                "url": {
+                    "description": "页面地址",
+                    "type": "string"
+                },
+                "uuid": {
+                    "description": "页面UUID",
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
